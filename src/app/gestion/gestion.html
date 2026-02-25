@@ -1,0 +1,34 @@
+<h1>Liste de films</h1>
+
+<table class="table table-striped table-hover table-bordered">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col"><i class="bi bi-film"></i>Titre</th>
+      <th scope="col"><i class="bi bi-calendar-date"></i>Date</th>
+      <th scope="col"><i class="bi bi-person-circle"></i>Réalisateur</th>
+      <th scope="col"><i class="bi bi-pen"></i>Note</th>
+      <th scope="col"><i class="bi bi-blockquote-left"></i>Synopsis</th>
+      <th scope="col"><i class="bi bi-trash3"></i>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+@for (movie of movies; track movie.id) {
+    
+    <tr>
+      <th scope="row">{{movie.id}}</th>
+      <td>{{movie.title}}</td>
+      <td>{{movie.releaseDate | date:'dd/MM/yy'}}</td>
+      <td>{{movie.director}}</td>
+      <td>{{movie.rate}}</td>
+      <td>{{movie.synopsis}}</td>
+      <td><button type="button" class="btn btn-danger deleteButton" (click)="deleteMovie(movie.id!)"><i class="bi bi-trash"></i></button>
+      <button class="btn btn-success updateButton" [routerLink]="['/update-movie', movie.id]"><i class="bi bi-arrow-clockwise"></i></button></td>
+    </tr>
+}
+ </tbody>
+</table>
+
+<button type="button" class="btn btn-outline-primary">
+  <a class="nav-item nav-link" routerLink='/add-movie'>Ajouter un film</a>
+</button>
